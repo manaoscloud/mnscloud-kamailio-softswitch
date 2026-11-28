@@ -16,3 +16,5 @@ jobs:
         run: bash -n scripts/*.sh
       - name: Engine log settings contract
         run: python3 tests/engine-logs.py && python3 tests/kamailio-softswitch-logs.py
+      - name: Housekeeping retention
+        run: bash tests/housekeeping-test.sh

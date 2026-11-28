@@ -266,6 +266,15 @@ accepts the supported Kamailio 6.1 `http_client_query` or `http_client_request` 
 requires a single consistent style for all three runtime callbacks and quoted writable response
 variables.
 
+## Housekeeping
+
+`scripts/housekeeping.sh (--apply | --dry-run)` bounds the `lifecycle-<timestamp>` backup
+directories the updater writes under `/var/backups/mnscloud/kamailio-softswitch` (override with
+`KAMAILIO_SOFTSWITCH_BACKUP_DIR`). It keeps the 10 newest and anything younger than 30 days through
+the runtime-kit helper (`${MNSCLOUD_RUNTIME_KIT_DIR:-/opt/mnscloud/runtime-kit}/lib/retention.sh`);
+if the helper is missing it reports a skipped result and exits 0. Output is one JSON object per line
+on stdout with `kind` and `freedBytes`; logs go to stderr.
+
 ## Rollback
 
 ```bash
